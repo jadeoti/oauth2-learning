@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ClientAppA/ClientAppA.csproj" />
+    <Project Path="src/ClientAppB/ClientAppB.csproj" />
+    <Project Path="src/IdentityService/IdentityService.csproj" />
+    <Project Path="src/ProfileService/ProfileService.csproj" />
+  </Folder>
+</Solution>

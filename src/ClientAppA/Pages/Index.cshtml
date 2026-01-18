@@ -1,0 +1,42 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Client App A (3-legged OAuth)</h1>
+    <p>
+        This app uses <strong>Authorization Code + PKCE</strong> against the Identity Service (passport office),
+        then calls the Profile Service (border checkpoint).
+    </p>
+
+    @if (!Model.IsAuthenticated)
+    {
+        <p><a class="btn btn-primary" href="/login">Login (start OAuth flow)</a></p>
+    }
+    else
+    {
+        <p>
+            <strong>Authenticated</strong> (token stored in server session)
+            <br />
+            <small>Scope: @Model.Scope</small>
+        </p>
+
+        <form method="post" action="/logout">
+            <button class="btn btn-secondary" type="submit">Logout</button>
+        </form>
+    }
+
+    <hr />
+
+    <h2>Profile Service Result</h2>
+    @if (!string.IsNullOrWhiteSpace(Model.ProfileJson))
+    {
+        <pre style="text-align:left; max-width: 900px; margin: 0 auto;">@Model.ProfileJson</pre>
+    }
+    else
+    {
+        <p><em>No profile data yet.</em></p>
+    }
+</div>
